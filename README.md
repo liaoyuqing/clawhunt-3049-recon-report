@@ -14,6 +14,18 @@
 - `samples/` —— 虚构样例：源工作簿、两份报告 JSON、两份报告 xlsx。
 - `evidence/` —— 真实运行日志与汇总页截图。
 
+## 环境准备
+
+需要 Python ≥ 3.11（见 `pyproject.toml` 的 `requires-python`）。仓库不带 `requirements.txt`，运行依赖与测试依赖都声明在 `pyproject.toml` 的 `[project].dependencies` / `[project.optional-dependencies].test`。
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   POSIX: source .venv/bin/activate
+pip install -e '.[test]'      # 运行依赖 + pytest；只跑 CLI 用 pip install -e .
+```
+
+装完 `.[test]` 后即可运行 `python -m pytest -vv`。**不设任何数据库环境变量**时测试走内存 SQLite 退化路径（29 例全绿），无需准备数据库；要复跑 PostgreSQL 16 版本再按下文的 `TEST_DATABASE_URL` / `TEST_DB_SCHEMA` 两步设置。
+
 ## 运行
 
 ```bash
