@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/recon/reconcile-report.schema.json",
+  "title": "导入对账报告",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version",
+    "org_id",
+    "site_id",
+    "passed",
+    "batch",
+    "counts",
+    "checks",
+    "issues_by_code",
+    "unmatched_refs",
+    "error_details",
+    "warnings",
+    "digest",
+    "amount_sum_fen",
+    "xlsx_file"
+  ],
+  "properties": {
+    "report_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$"
+    },
+    "org_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "site_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passed": {
+      "type": "boolean",
+      "description": "所有检查项通过且 error 计数为 0"
+    },
+    "digest": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "amount_sum_fen": { "type": "integer", "description": "本批次金额合计（分，整数）" },
+    "xlsx_file": { "type": ["string", "null"], "description": "导出的 xlsx 文件名" },
+    "batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_type",
+        "source_file",
+        "sheet",
+        "mapper_version",
+        "operator",
+        "phase",
+        "generated_at"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "批次 UUID"
+        },
+        "source_type": {
+          "type": "string"
+        },
+        "source_file": {
+          "type": "string"
+        },
+        "sheet": {
+          "type": "string"
+        },
+        "mapper_version": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "phase": {
+          "enum": [
+            "dry_run",
+            "committed"
+          ]
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_rows",
+        "blank_skipped",
+        "parsed_rows",
+        "create",
+        "update",
+        "unchanged",
+        "error",
+        "warning"
+      ],
+      "properties": {
+        "source_rows": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "源文件数据行数（不含表头）"
+        },
+        "blank_skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "parsed_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "create": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "update": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unchanged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "error": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warning": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "source_value",
+          "target_value",
+          "diff",
+          "passed"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_value": {},
+          "target_value": {},
+          "diff": {
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ]
+          },
+          "passed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "issues_by_code": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "description",
+          "count",
+          "sample_rows"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "中文说明"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sample_rows": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "unmatched_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "row_no",
+          "ref_type",
+          "raw_value",
+          "column"
+        ],
+        "properties": {
+          "row_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "ref_type": {
+            "type": "string",
+            "description": "enterprise / contact / ..."
+          },
+          "raw_value": {},
+          "column": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error_details": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "row_no",
+          "field",
+          "value",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "row_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "field": {
+            "type": "string"
+          },
+          "value": {},
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "row_no",
+          "field",
+          "value",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "row_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "field": {
+            "type": "string"
+          },
+          "value": {},
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

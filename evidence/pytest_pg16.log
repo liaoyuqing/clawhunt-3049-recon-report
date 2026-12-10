@@ -1,0 +1,42 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+hypothesis profile 'default'
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.2', 'pluggy': '1.7.0'}, 'Plugins': {'hypothesis': '6.170.27', 'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'timeout': '2.3.1', 'xdist': '3.6.1', 'schemathesis': '4.35.0', 'Faker': '40.69.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI??\Clawhunt\delivery\work\3049
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 29 items
+
+tests/test_recon.py::test_ac1_report_passes_schema PASSED                [  3%]
+tests/test_recon.py::test_ac1_committed_phase_also_passes_schema PASSED  [  6%]
+tests/test_recon.py::test_reverse_report_missing_required_field_fails_schema PASSED [ 10%]
+tests/test_recon.py::test_reverse_extra_count_key_fails_schema PASSED    [ 13%]
+tests/test_recon.py::test_reverse_non_integer_money_fails_schema PASSED  [ 17%]
+tests/test_recon.py::test_reverse_report_before_dry_run_is_refused PASSED [ 20%]
+tests/test_recon.py::test_reverse_unknown_batch_is_refused PASSED        [ 24%]
+tests/test_recon.py::test_reverse_dropped_error_row_shrinks_error_sheet PASSED [ 27%]
+tests/test_recon.py::test_reverse_fen_drift_fails_amount_check PASSED    [ 31%]
+tests/test_recon.py::test_ac1_schema_rejects_corrupt_report[<lambda>0] PASSED [ 34%]
+tests/test_recon.py::test_ac1_schema_rejects_corrupt_report[<lambda>1] PASSED [ 37%]
+tests/test_recon.py::test_ac1_schema_rejects_corrupt_report[<lambda>2] PASSED [ 41%]
+tests/test_recon.py::test_ac1_schema_rejects_corrupt_report[<lambda>3] PASSED [ 44%]
+tests/test_recon.py::test_ac1_schema_rejects_corrupt_report[<lambda>4] PASSED [ 48%]
+tests/test_recon.py::test_ac1_schema_rejects_corrupt_report[<lambda>5] PASSED [ 51%]
+tests/test_recon.py::test_ac1_schema_file_is_valid_draft202012 PASSED    [ 55%]
+tests/test_recon.py::test_ac2_three_error_rows_three_sheet_rows PASSED   [ 58%]
+tests/test_recon.py::test_ac2_error_rows_survive_sheet_rows PASSED       [ 62%]
+tests/test_recon.py::test_ac3_parsed_check_green_when_counts_conserve PASSED [ 65%]
+tests/test_recon.py::test_ac3_count_drift_turns_parsed_check_red PASSED  [ 68%]
+tests/test_recon.py::test_mapper_hook_appends_source_checks PASSED       [ 72%]
+tests/test_recon.py::test_target_id_dedup_check_per_phase PASSED         [ 75%]
+tests/test_recon.py::test_unmatched_refs_carry_row_and_raw_value PASSED  [ 79%]
+tests/test_recon.py::test_issues_by_code_counts_and_20_samples PASSED    [ 82%]
+tests/test_recon.py::test_ac4_xlsx_has_five_sheets_in_order PASSED       [ 86%]
+tests/test_recon.py::test_filename_uses_source_batch8_date PASSED        [ 89%]
+tests/test_recon.py::test_archive_keeps_one_row_per_phase PASSED         [ 93%]
+tests/test_recon.py::test_audit_columns_on_every_business_table PASSED   [ 96%]
+tests/test_recon.py::test_rejects_unknown_or_unstarted_batch PASSED      [100%]
+
+============================= 29 passed in 14.10s =============================

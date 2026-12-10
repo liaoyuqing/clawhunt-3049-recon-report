@@ -1,0 +1,219 @@
+{
+  "report_version": "1.0",
+  "org_id": "11111111-1111-4111-8111-111111111111",
+  "site_id": "22222222-2222-4222-8222-222222222222",
+  "passed": false,
+  "batch": {
+    "id": "bb5083a1-a0f3-49c2-86d1-3b54ee5d4547",
+    "source_type": "member",
+    "source_file": "会员企业导入_样例.xlsx",
+    "sheet": "会员企业",
+    "mapper_version": "member-mapper@1.2.0",
+    "operator": "importer-01",
+    "phase": "dry_run",
+    "generated_at": "2026-12-10T18:00:00+08:00"
+  },
+  "counts": {
+    "source_rows": 11,
+    "blank_skipped": 1,
+    "parsed_rows": 11,
+    "create": 7,
+    "update": 0,
+    "unchanged": 0,
+    "error": 4,
+    "warning": 7
+  },
+  "amount_sum_fen": 6900000,
+  "checks": [
+    {
+      "name": "计数守恒_解析行数",
+      "source_value": 11,
+      "target_value": 11,
+      "diff": 0,
+      "passed": true
+    },
+    {
+      "name": "计数守恒_源行数",
+      "source_value": 11,
+      "target_value": 12,
+      "diff": 1,
+      "passed": false
+    },
+    {
+      "name": "目标ID去重",
+      "source_value": 7,
+      "target_value": 0,
+      "diff": -7,
+      "passed": true
+    },
+    {
+      "name": "会员企业_金额合计一致",
+      "source_value": 6900000,
+      "target_value": 6900000,
+      "diff": 0,
+      "passed": true
+    },
+    {
+      "name": "会员企业_未匹配企业引用",
+      "source_value": 6,
+      "target_value": 0,
+      "diff": -6,
+      "passed": false
+    }
+  ],
+  "issues_by_code": [
+    {
+      "code": "BAD_DATE",
+      "description": "日期格式无法识别",
+      "count": 1,
+      "sample_rows": [
+        10
+      ]
+    },
+    {
+      "code": "DUPLICATE_KEY",
+      "description": "业务主键在本批次内重复",
+      "count": 1,
+      "sample_rows": [
+        8
+      ]
+    },
+    {
+      "code": "UNKNOWN_ENUM",
+      "description": "枚举取值不在允许范围",
+      "count": 1,
+      "sample_rows": [
+        7
+      ]
+    },
+    {
+      "code": "BAD_ENUM",
+      "description": "取值格式不合法",
+      "count": 1,
+      "sample_rows": [
+        6
+      ]
+    }
+  ],
+  "unmatched_refs": [
+    {
+      "row_no": 6,
+      "ref_type": "enterprise",
+      "raw_value": "北辰物流集团有限公司",
+      "column": "企业名称"
+    },
+    {
+      "row_no": 7,
+      "ref_type": "enterprise",
+      "raw_value": "东篱农业科技有限公司",
+      "column": "企业名称"
+    },
+    {
+      "row_no": 9,
+      "ref_type": "enterprise",
+      "raw_value": "白鹭文旅发展有限公司",
+      "column": "企业名称"
+    },
+    {
+      "row_no": 10,
+      "ref_type": "enterprise",
+      "raw_value": "长川精密仪器有限公司",
+      "column": "企业名称"
+    },
+    {
+      "row_no": 12,
+      "ref_type": "enterprise",
+      "raw_value": "和风城市更新有限公司",
+      "column": "企业名称"
+    },
+    {
+      "row_no": 13,
+      "ref_type": "enterprise",
+      "raw_value": "启明检测技术有限公司",
+      "column": "企业名称"
+    }
+  ],
+  "error_details": [
+    {
+      "code": "BAD_ENUM",
+      "field": "手机号",
+      "value": "1380001O005",
+      "message": "手机号格式不正确",
+      "row_no": 6
+    },
+    {
+      "code": "UNKNOWN_ENUM",
+      "field": "会员级别",
+      "value": "黄金",
+      "message": "会员级别不在允许范围",
+      "row_no": 7
+    },
+    {
+      "code": "DUPLICATE_KEY",
+      "field": "企业名称",
+      "value": "南岭新材料科技有限公司",
+      "message": "企业主键在第 4 行已出现",
+      "row_no": 8
+    },
+    {
+      "code": "BAD_DATE",
+      "field": "签约日期",
+      "value": "2024-13-45",
+      "message": "日期格式应为 YYYY-MM-DD",
+      "row_no": 10
+    }
+  ],
+  "warnings": [
+    {
+      "row_no": 6,
+      "field": "企业名称",
+      "value": "北辰物流集团有限公司",
+      "code": "REF_NOT_FOUND",
+      "message": "企业主数据中不存在，已关联本次导入生成的企业"
+    },
+    {
+      "row_no": 7,
+      "field": "企业名称",
+      "value": "东篱农业科技有限公司",
+      "code": "REF_NOT_FOUND",
+      "message": "企业主数据中不存在，已关联本次导入生成的企业"
+    },
+    {
+      "row_no": 9,
+      "field": "企业名称",
+      "value": "白鹭文旅发展有限公司",
+      "code": "REF_NOT_FOUND",
+      "message": "企业主数据中不存在，已关联本次导入生成的企业"
+    },
+    {
+      "row_no": 10,
+      "field": "企业名称",
+      "value": "长川精密仪器有限公司",
+      "code": "REF_NOT_FOUND",
+      "message": "企业主数据中不存在，已关联本次导入生成的企业"
+    },
+    {
+      "row_no": 12,
+      "field": "企业名称",
+      "value": "和风城市更新有限公司",
+      "code": "REF_NOT_FOUND",
+      "message": "企业主数据中不存在，已关联本次导入生成的企业"
+    },
+    {
+      "row_no": 13,
+      "field": "手机号",
+      "value": null,
+      "code": "REQUIRED_MISSING",
+      "message": "手机号为空，导入后可补录"
+    },
+    {
+      "row_no": 13,
+      "field": "企业名称",
+      "value": "启明检测技术有限公司",
+      "code": "REF_NOT_FOUND",
+      "message": "企业主数据中不存在，已关联本次导入生成的企业"
+    }
+  ],
+  "xlsx_file": "导入对账_member_bb5083a1_20261210.xlsx",
+  "digest": "cc79939af1fd4b94"
+}

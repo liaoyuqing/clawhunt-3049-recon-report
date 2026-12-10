@@ -1,0 +1,25 @@
+[project]
+name = "recon-report"
+version = "0.1.0"
+description = "Import reconciliation report generator and xlsx exporter"
+requires-python = ">=3.11"
+dependencies = [
+  "SQLAlchemy>=2.0",
+  "psycopg[binary]>=3.1",
+  "openpyxl>=3.1",
+  "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["recon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
