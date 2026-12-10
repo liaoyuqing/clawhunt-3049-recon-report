@@ -20,7 +20,10 @@
 python -m recon.fixtures samples/会员企业导入_样例.xlsx
 python -m recon.sample_runner --out samples
 
-# SQLite（默认）
+# 验收判据：读 samples/ 下两份 JSON 过 Schema，再用改坏的副本验一次会被拒收
+python ac1_check.py
+
+# 默认 SQLite 跑全量测试
 python -m pytest -vv
 
 # PostgreSQL 16，独立 schema（不写死 schema）
